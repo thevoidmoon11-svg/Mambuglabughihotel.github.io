@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAA BAGLAMUKHI RESORT - Nalkheda, M.P.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'gold': {
+                            400: '#d4af37',
+                            500: '#c5a028',
+                            600: '#b08d1e',
+                        },
+                        'saffron': {
+                            400: '#ff9933',
+                            500: '#f08000',
+                            600: '#d46900',
+                        },
+                        'cream': '#faf8f5',
+                        'charcoal': '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.75) 100%);
+        }
+        .room-card:hover .room-image {
+            transform: scale(1.05);
+        }
+        .room-image {
+            transition: transform 0.6s ease;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gallery-img {
+            transition: all 0.5s ease;
+        }
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-cream">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <i class="fas fa-om text-saffron-500 text-2xl mr-3"></i>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-charcoal block leading-tight">MAA BAGLAMUKHI</span>
+                        <span class="text-xs text-saffron-500 font-semibold tracking-widest">RESORT & RESTAURANT</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#rooms" class="text-gray-600 hover:text-saffron-500 transition-colors font-medium">Rooms</a>
+                    <a href="#amenities" class="text-gray-600 hover:text-saffron-500 transition-colors font-medium">Amenities</a>
+                    <a href="#gallery" class="text-gray-600 hover:text-saffron-500 transition-colors font-medium">Gallery</a>
+                    <a href="#contact" class="text-gray-600 hover:text-saffron-500 transition-colors font-medium">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="tel:+919522238777" class="hidden md:flex items-center text-saffron-500 font-semibold hover:text-saffron-600">
+                        <i class="fas fa-phone-alt mr-2"></i>
+                        +91 95222 38777
+                    </a>
+                    <button onclick="scrollToBooking()" class="bg-saffron-500 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-saffron-600 transition-all shadow-lg hover:shadow-xl">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://content3.jdmagicbox.com/46afb99bc94674d3fe016007ef5ba111b6661b0c.jpg" alt="Maa Baglamukhi Resort Exterior" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto fade-in">
+            <p class="text-saffron-400 text-lg font-medium tracking-[0.3em] uppercase mb-4">Welcome to Nalkheda</p>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                MAA BAGLAMUKHI<br>RESORT
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-4 font-light max-w-2xl mx-auto">
+                Luxury Stay & Multi-Cuisine Restaurant in the Heart of Nalkheda, Madhya Pradesh
+            </p>
+            <p class="text-saffron-300 text-lg mb-10">
+                <i class="fas fa-map-marker-alt mr-2"></i>Near IOCL Petrol Pump, Mata Ji Mandir Road, Nalkheda - 465445
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToBooking()" class="bg-saffron-500 text-white px-10 py-4 rounded-full text-lg font-semibold hover:bg-saffron-600 transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                    Reserve Your Stay
+                </button>
+                <a href="tel:+919522238777" class="bg-white/20 backdrop-blur-md text-white px-10 py-4 rounded-full text-lg font-semibold hover:bg-white/30 transition-all border border-white/30 flex items-center justify-center gap-2">
+                    <i class="fas fa-phone-alt"></i>
+                    Call Now
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Quick Info Bar -->
+    <section class="bg-white shadow-lg -mt-16 relative z-20 max-w-6xl mx-auto rounded-2xl mx-4 md:mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 p-8">
+            <div class="text-center">
+                <i class="fas fa-snowflake text-saffron-500 text-2xl mb-2"></i>
+                <p class="font-semibold text-charcoal">AC Rooms</p>
+                <p class="text-sm text-gray-500">Fully Air-Conditioned</p>
+            </div>
+            <div class="text-center">
+                <i class="fas fa-utensils text-saffron-500 text-2xl mb-2"></i>
+                <p class="font-semibold text-charcoal">AC Restaurant</p>
+                <p class="text-sm text-gray-500">Multi-Cuisine Dining</p>
+            </div>
+            <div class="text-center">
+                <i class="fas fa-users text-saffron-500 text-2xl mb-2"></i>
+                <p class="font-semibold text-charcoal">AC Banquet Hall</p>
+                <p class="text-sm text-gray-500">Events & Celebrations</p>
+            </div>
+            <div class="text-center">
+                <i class="fas fa-leaf text-saffron-500 text-2xl mb-2"></i>
+                <p class="font-semibold text-charcoal">Marriage Garden</p>
+                <p class="text-sm text-gray-500">Beautiful Outdoor Venue</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-24 px-4 md:px-8 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="scroll-reveal">
+                <p class="text-saffron-500 font-medium tracking-widest uppercase mb-3">About Us</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-charcoal mb-6">A Perfect Blend of Tradition & Comfort</h2>
+                <p class="text-gray-500 text-lg mb-6">
+                    Maa Baglamukhi Resort is the most famous resort of Nalkheda, offering a perfect blend of traditional Indian culture and modern comfort. Located near the sacred Baglamukhi Temple, our resort provides a serene and luxurious stay experience.
+                </p>
+                <p class="text-gray-500 text-lg mb-8">
+                    Whether you are visiting for a spiritual journey, a family vacation, or a special celebration, our world-class amenities and warm hospitality ensure a memorable stay.
+                </p>
+                <div class="flex gap-6">
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-saffron-500">4.2</p>
+                        <p class="text-sm text-gray-500">Star Rating</p>
+                    </div>
+                    <div class="w-px bg-gray-200"></div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-saffron-500">50+</p>
+                        <p class="text-sm text-gray-500">Happy Guests</p>
+                    </div>
+                    <div class="w-px bg-gray-200"></div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-saffron-500">24/7</p>
+                        <p class="text-sm text-gray-500">Service</p>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-reveal">
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://content3.jdmagicbox.com/46afb99bc94674d3fe016007ef5ba111b6661b0c.jpg" alt="Resort Building" class="rounded-2xl shadow-lg w-full h-48 object-cover">
+                    <img src="https://pix10.agoda.net/32f1d47726347a6c80d64520f3f8b5d623617aa4.jpeg" alt="Resort Interior" class="rounded-2xl shadow-lg w-full h-48 object-cover mt-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-24 px-4 md:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16 scroll-reveal">
+            <p class="text-saffron-500 font-medium tracking-widest uppercase mb-3">Accommodations</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-charcoal mb-4">Our Comfortable Rooms</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto text-lg">Clean, spacious, and fully air-conditioned rooms designed for your comfort during your stay in Nalkheda.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Standard Room -->
+            <div class="room-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 scroll-reveal">
+                <div class="overflow-hidden h-64">
+                    <img src="https://pix10.agoda.net/f60e894af89acae07f9434fbaddaa1da420a6503.jpeg" alt="Standard Room" class="room-image w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="font-serif text-2xl font-bold text-charcoal">Standard Room</h3>
+                        <span class="bg-saffron-100 text-saffron-600 px-3 py-1 rounded-full text-sm font-semibold">Rs 1,500/night</span>
+                    </div>
+                    <p class="text-gray-500 mb-4">Comfortable room with twin beds, AC, TV, and attached bathroom. Perfect for budget travelers.</p>
+                    <div class="flex gap-4 mb-6 text-gray-400">
+                        <i class="fas fa-bed" title="Twin Beds"></i>
+                        <i class="fas fa-snowflake" title="AC"></i>
+                        <i class="fas fa-tv" title="TV"></i>
+                        <i class="fas fa-wifi" title="WiFi"></i>
+                    </div>
+                    <button onclick="openBooking('Standard Room', 1500)" class="w-full bg-charcoal text-white py-3 rounded-xl font-semibold hover:bg-gray-800 transition-colors">
+                        Book This Room
+                    </button>
+                </div>
+            </div>
+
+            <!-- Deluxe Room -->
+            <div class="room-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 scroll-reveal">
+                <div class="overflow-hidden h-64">
+                    <img src="https://pix10.agoda.net/e25b7d487a9718cc6ab8d38eece12ba820c54ff4.jpeg" alt="Deluxe Room" class="room-image w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="font-serif text-2xl font-bold text-charcoal">Deluxe Room</h3>
+                        <span class="bg-saffron-100 text-saffron-600 px-3 py-1 rounded-full text-sm font-semibold">Rs 2,500/night</span>
+                    </div>
+                    <p class="text-gray-500 mb-4">Spacious deluxe room with king bed, modern furnishings, AC, LED TV, and premium amenities.</p>
+                    <div class="flex gap-4 mb-6 text-gray-400">
+                        <i class="fas fa-bed" title="King Bed"></i>
+                        <i class="fas fa-snowflake" title="AC"></i>
+                        <i class="fas fa-tv" title="LED TV"></i>
+                        <i class="fas fa-bath" title="Attached Bath"></i>
+                    </div>
+                    <button onclick="openBooking('Deluxe Room', 2500)" class="w-full bg-charcoal text-white py-3 rounded-xl font-semibold hover:bg-gray-800 transition-colors">
+                        Book This Room
+                    </button>
+                </div>
+            </div>
+
+            <!-- Family Suite -->
+            <div class="room-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 scroll-reveal">
+                <div class="overflow-hidden h-64">
+                    <img src="https://content.jdmagicbox.com/bbde51134fbaf5351921e12cc4dc87c291b5c2d6.jpg" alt="Family Suite" class="room-image w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="font-serif text-2xl font-bold text-charcoal">Family Suite</h3>
+                        <span class="bg-saffron-100 text-saffron-600 px-3 py-1 rounded-full text-sm font-semibold">Rs 3,500/night</span>
+                    </div>
+                    <p class="text-gray-500 mb-4">Large family suite with multiple beds, seating area, AC, and all modern facilities for families.</p>
+                    <div class="flex gap-4 mb-6 text-gray-400">
+                        <i class="fas fa-users" title="Family Size"></i>
+                        <i class="fas fa-snowflake" title="AC"></i>
+                        <i class="fas fa-tv" title="TV"></i>
+                        <i class="fas fa-couch" title="Seating Area"></i>
+                    </div>
+                    <button onclick="openBooking('Family Suite', 3500)" class="w-full bg-saffron-500 text-white py-3 rounded-xl font-semibold hover:bg-saffron-600 transition-colors">
+                        Book This Room
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-24 bg-charcoal text-white">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <p class="text-saffron-400 font-medium tracking-widest uppercase mb-3">Our Facilities</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">World-Class Amenities</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Every facility has been carefully designed to ensure your stay is comfortable, convenient, and memorable.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl text-center hover:bg-white/10 transition-all scroll-reveal">
+                    <div class="w-16 h-16 bg-saffron-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-snowflake text-saffron-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">AC Rooms</h3>
+                    <p class="text-gray-400 text-sm">Fully air-conditioned comfortable accommodations with modern amenities.</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl text-center hover:bg-white/10 transition-all scroll-reveal">
+                    <div class="w-16 h-16 bg-saffron-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-utensils text-saffron-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">AC Restaurant</h3>
+                    <p class="text-gray-400 text-sm">Multi-cuisine dining serving authentic Indian and international dishes.</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl text-center hover:bg-white/10 transition-all scroll-reveal">
+                    <div class="w-16 h-16 bg-saffron-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-saffron-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">AC Banquet Hall</h3>
+                    <p class="text-gray-400 text-sm">Perfect venue for weddings, conferences, and special celebrations.</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl text-center hover:bg-white/10 transition-all scroll-reveal">
+                    <div class="w-16 h-16 bg-saffron-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-saffron-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Marriage Garden</h3>
+                    <p class="text-gray-400 text-sm">Beautiful outdoor wedding venue surrounded by lush greenery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 px-4 md:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16 scroll-reveal">
+            <p class="text-saffron-500 font-medium tracking-widest uppercase mb-3">Gallery</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-charcoal mb-4">Experience Our Resort</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto text-lg">Take a visual tour of Maa Baglamukhi Resort - from our rooms to our restaurant and banquet facilities.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="overflow-hidden rounded-2xl scroll-reveal gallery-img">
+                <img src="https://content3.jdmagicbox.com/46afb99bc94674d3fe016007ef5ba111b6661b0c.jpg" alt="Resort Exterior" class="w-full h-64 object-cover">
+            </div>
+            <div class="overflow-hidden rounded-2xl scroll-reveal gallery-img">
+                <img src="https://content3.jdmagicbox.com/9b4f21be31d1b05a8196c6a06d32ff533378d603.jpg" alt="AC Restaurant" class="w-full h-64 object-cover">
+            </div>
+            <div class="overflow-hidden rounded-2xl scroll-reveal gallery-img">
+                <img src="https://pix10.agoda
